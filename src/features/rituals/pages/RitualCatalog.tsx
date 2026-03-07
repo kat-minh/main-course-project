@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Search, Filter, X } from "lucide-react";
 
@@ -49,49 +49,24 @@ export function RitualCatalog() {
   const debouncedSearch = useDebounce(searchInput, 500);
 
   /**
-   * useCallback - Memoize function để giữ reference ổn định.
-   *
-   * TẠI SAO CẦN useCallback?
-   * - Function này là dependency của useEffect phía dưới
-   * - Không có useCallback → function tạo mới mỗi render → useEffect chạy liên tục
-   * - Có useCallback → function chỉ tạo lại khi deps thay đổi (searchParams, setSearchParams)
-   *
-   * LOGIC FUNCTION:
-   * - Tạo URLSearchParams mới từ params hiện tại
-   * - Set/delete param "search" tuỳ value
-   * - Reset về page 1 (khi search mới thì xem từ đầu)
-   * - Update URL → trigger re-render + API call
-   */
-  const updateSearchParam = useCallback(
-    (value: string) => {
-      const params = new URLSearchParams(searchParams);
-      if (value) {
-        params.set("search", value);
-      } else {
-        params.delete("search");
-      }
-      params.set("page", "1"); // Reset về trang 1 khi search
-      setSearchParams(params);
-    },
-    [searchParams, setSearchParams],
-  );
-
-  /**
    * Sync debounced search → URL params.
    *
-   * CHỈ DEPS `debouncedSearch`:
-   * - Chỉ chạy khi `debouncedSearch` thay đổi (500ms sau khi user gõ xong)
-   * - Không deps `updateSearchParam` vì đã memoize bằng useCallback
-   * - Không deps `searchParams.get("search")` vì gây infinite loop
+   * Chỉ chạy khi `debouncedSearch` thay đổi (500ms sau khi user ngừng gõ).
    *
-   * eslint-disable: Báo ESLint bỏ qua warning thiếu deps.
-   * Lý do: Thêm `updateSearchParam` vào deps → vòng lặp vô hạn:
-   *   debouncedSearch → update URL → searchParams change → updateSearchParam mới
-   *   → useEffect chạy lại → loop ♾️
+   * eslint-disable: Bỏ qua warning thiếu deps (searchParams, setSearchParams).
+   * Lý do: Thêm vào deps → vòng lặp vô hạn:
+   *   debouncedSearch → update URL → searchParams change → useEffect chạy lại → loop ♾️
    */
   useEffect(() => {
     if (debouncedSearch !== searchParams.get("search")) {
-      updateSearchParam(debouncedSearch);
+      const params = new URLSearchParams(searchParams);
+      if (debouncedSearch) {
+        params.set("search", debouncedSearch);
+      } else {
+        params.delete("search");
+      }
+      params.set("page", "1"); // Reset về trang 1 khi search mới
+      setSearchParams(params);
     }
   }, [debouncedSearch]); // eslint-disable-line react-hooks/exhaustive-deps
 

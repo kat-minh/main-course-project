@@ -153,7 +153,7 @@ export function createBaseService<
       config.getAll ??
       (async (params?: TFilterParams) => {
         return axios.get<PaginatedResponse<TEntity>>(endpoint, {
-          params, // Shorthand: { params: params }
+          params,
         }) as unknown as Promise<PaginatedResponse<TEntity>>;
       }),
 
