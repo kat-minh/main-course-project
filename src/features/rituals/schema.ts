@@ -6,7 +6,7 @@ export const ritualSchema = z.object({
   dateSolar: z.string().optional(),
   timeOfExecution: z.string().optional(),
   difficultyLevel: z.enum(["dễ", "trung bình", "khó", "rất khó"], {
-    required_error: "Vui lòng chọn độ khó",
+    message: "Vui lòng chọn độ khó",
   }),
   description: z.string().optional(),
   content: z.string().optional(),

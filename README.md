@@ -1,73 +1,84 @@
-# React + TypeScript + Vite
+# TCK React Learning
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend project for learning production-ready React patterns with a feature-based architecture.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React + TypeScript + Vite
+- React Router
+- TanStack Query
+- Zustand
+- React Hook Form + Zod
+- Axios
+- Tailwind CSS + shadcn/ui
 
-## React Compiler
+## Key Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Auth flow with protected and guest routes
+- User and admin role-based navigation
+- Ritual catalog and ritual detail pages
+- Admin ritual management (create, edit, list)
+- Profile and user management pages
 
-## Expanding the ESLint configuration
+## Prerequisites
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Node.js 18+
+- pnpm 8+
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Setup
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1. Install dependencies:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. Create env file:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+cp .env.example .env
 ```
+
+3. Update environment variables in `.env`.
+
+4. Run development server:
+
+```bash
+pnpm dev
+```
+
+5. Open `http://localhost:5173`.
+
+## Environment Variables
+
+Required frontend env vars:
+
+```env
+VITE_API_URL=http://localhost:3000
+```
+
+## Available Scripts
+
+```bash
+pnpm dev
+pnpm build
+pnpm preview
+pnpm lint
+```
+
+## Project Structure
+
+```text
+src/
+  app/            # app wiring: router, providers
+  features/       # business features
+  shared/         # shared ui, layouts, hooks, constants
+  lib/            # axios, env, query client
+  styles/         # global styles
+```
+
+## Deployment Notes
+
+- Set `VITE_API_URL` in the hosting dashboard (Vercel/Netlify).
+- Use SPA rewrite rules for client-side routing.
+- Ensure backend CORS allows your frontend domain.
