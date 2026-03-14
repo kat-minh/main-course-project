@@ -30,8 +30,6 @@ const UserManagementPage = lazy(
   () => import("@/features/users/pages/UserManagementPage"),
 );
 
-import type { RouterProviderProps } from "react-router-dom";
-
 const withSuspense = (children: ReactNode) => (
   <Suspense fallback={<LoadingSpinner className="py-20" size="lg" />}>
     {children}
