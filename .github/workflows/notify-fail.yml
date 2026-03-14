@@ -1,26 +1,26 @@
 name: Notify Pipeline Failure
 
 on:
-  workflow_run:
-    workflows: ["CI"]
-    types: [completed]
+    workflow_run:
+        workflows: ["CI"]
+        types: [completed]
 
 jobs:
-  notify-discord:
-    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
-    runs-on: ubuntu-latest
+    notify-discord:
+        if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+        runs-on: ubuntu-latest
 
-    steps:
-      - name: Send Discord notification
-        uses: Ilshidur/action-discord@master
-        env:
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          DISCORD_USERNAME: CI Bot
-          DISCORD_AVATAR: https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png
-        with:
-          args: |
-            CI workflow failed
-            Repo: ${{ github.repository }}
-            Branch: ${{ github.event.workflow_run.head_branch }}
-            Triggered by: ${{ github.event.workflow_run.actor.login }}
-            Logs: ${{ github.event.workflow_run.html_url }}
+        steps:
+            - name: Send Discord notification
+              uses: Ilshidur/action-discord@master
+              env:
+                  DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+                  DISCORD_USERNAME: CI Bot
+                  DISCORD_AVATAR: https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png
+              with:
+                  args: |
+                      CI workflow failed
+                      Repo: ${{ github.repository }}
+                      Branch: ${{ github.event.workflow_run.head_branch }}
+                      Triggered by: ${{ github.event.workflow_run.actor.login }}
+                      Logs: ${{ github.event.workflow_run.html_url }}
